@@ -1,0 +1,298 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - SubmitForm</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+      <link rel="shortcut icon" href="{% static 'Images/sk-logo.jpg' %}" type="image/x-icon">
+
+    <style>
+      /* Reset & Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background-color: #f3f4f6;
+        color: #111827;
+      }
+
+      /* Header */
+      header {
+        background: #1f2937;
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+      header h1 {
+        font-size: 24px;
+        font-weight: 600;
+      }
+      header .logout-btn {
+        color: white;
+        text-decoration: none;
+        background: #dc3545;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background 0.3s ease;
+      }
+      header .logout-btn:hover {
+        background: #b02a37;
+      }
+      header .logo img {
+        height: 60px;
+        margin-right: 15px;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 220px;
+        background: #111827;
+        height: calc(100vh - 70px);
+        position: fixed;
+        top: 70px;
+        left: 0;
+        padding-top: 20px;
+        overflow-y: auto;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        transition: width 0.3s ease;
+      }
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        color: #cbd5e1;
+        padding: 14px 20px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+        border-left: 4px solid transparent;
+        transition: all 0.3s ease;
+      }
+      .sidebar a i {
+        margin-right: 10px;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #1f2937;
+        color: #fff;
+        border-left: 4px solid #3b82f6;
+      }
+
+      /* Main content */
+      .main-content {
+        margin-left: 220px;
+        padding: 30px 25px;
+      }
+      h2.section-title {
+        margin-bottom: 20px;
+        color: #1f2937;
+        border-left: 5px solid #3b82f6;
+        padding-left: 10px;
+      }
+
+      /* Table styling */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 40px;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+      th,
+      td {
+        padding: 14px 16px;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 14px;
+      }
+      th {
+        background: #1f2937;
+        color: white;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      tr:hover {
+        background: #f1f5f9;
+      }
+
+      /* Approve button */
+      .approve-btn {
+        background-color: #3b82f6;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        transition: background 0.3s ease;
+      }
+      .approve-btn:hover {
+        background-color: #2563eb;
+      }
+
+      /* Responsive */
+      @media screen and (max-width: 1024px) {
+        .main-content {
+          margin-left: 220px;
+          padding: 20px;
+        }
+      }
+      @media screen and (max-width: 768px) {
+        .sidebar {
+          width: 100%;
+          height: auto;
+          position: relative;
+          top: 0;
+        }
+        .main-content {
+          margin-left: 0;
+          padding: 15px;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        header h1 {
+          font-size: 20px;
+        }
+        table,
+        th,
+        td {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <a href="{% url 'home' %}">
+          <img
+            src="{% static 'images/sk-logo-removebg-preview.png' %}"
+            alt="SK GROUP Logo"
+          />
+        </a>
+      </div>
+      <h1>Admin Dashboard</h1>
+      <a href="{% url 'logout' %}" class="logout-btn"
+        ><i class="fas fa-sign-out-alt"></i> Logout</a
+      >
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <a href="#all" class="active"
+        ><i class="fas fa-list"></i> All Submissions</a
+      >
+      <a href="#approved"><i class="fas fa-check-circle"></i> Approved</a>
+      <a href="#pending"><i class="fas fa-hourglass-half"></i> Pending</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- All Submissions -->
+      <div id="all" class="section">
+        <h2 class="section-title">All Submissions</h2>
+        <table>
+          <tr>
+            <th>User</th>
+            <th>mobile_no</th>
+            <th>Full Name</th>
+            <th>Investment</th>
+            <th>Accepted</th>
+            <th>Created At</th>
+          </tr>
+          {% for sub in all_submissions %}
+          <tr>
+            <td>{{ sub.user.username }}</td>
+            <td>{{sub.mobile_no}}</td>
+            <td>{{ sub.full_name }}</td>
+            <td>₹{{ sub.investment }}</td>
+            <td>{{ sub.Investment_accpected }}</td>
+            <td>{{ sub.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5">No submissions found.</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+
+      <!-- Approved Submissions -->
+      <div id="approved" class="section">
+        <h2 class="section-title">Approved Submissions</h2>
+        <table>
+          <tr>
+            <th>User</th>
+            <th>mobile_no</th>
+
+            <th>Full Name</th>
+            <th>Investment</th>
+            <th>Created At</th>
+          </tr>
+          {% for sub in approved_submissions %}
+          <tr>
+            <td>{{ sub.user.username }}</td>
+            <td>{{sub.mobile_no}}</td>
+            <td>{{ sub.full_name }}</td>
+            <td>₹{{ sub.investment }}</td>
+            <td>{{ sub.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">No approved submissions.</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+
+      <!-- Pending Submissions -->
+      <div id="pending" class="section">
+        <h2 class="section-title">Pending Submissions</h2>
+        <table>
+          <tr>
+            <th>User</th>
+            <th>mobile_no</th>
+            <th>Full Name</th>
+            <th>Investment</th>
+            <th>Created At</th>
+            <th>Action</th>
+          </tr>
+          {% for sub in pending_submissions %}
+          <tr>
+            <td>{{ sub.user.username }}</td>
+            <td>{{sub.mobile_no}}</td>
+            <td>{{ sub.full_name }}</td>
+            <td>₹{{ sub.investment }}</td>
+            <td>{{ sub.created_at|date:"Y-m-d H:i" }}</td>
+            <td>
+              <a class="approve-btn" href="?approve_id={{ sub.id }}">Approve</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5">No pending submissions.</td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

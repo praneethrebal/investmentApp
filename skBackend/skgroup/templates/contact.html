@@ -1,0 +1,319 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+
+  <!-- Bootstrap CDN for grid -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/css/bootstrap.min.css"/>
+
+  <link rel="shortcut icon" href="{% static 'Images/sk-logo.jpg' %}" type="image/x-icon">
+ <link rel="stylesheet" href="{% static 'style.css' %}" />
+  <style>
+ 
+
+/* Contact Section */
+.contact {
+  padding: 50px;
+  background-color: #ffffff; /* White background */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+/* Heading */
+.contact-heading h2 {
+  font-size: 30px;
+  padding-bottom: 10px;
+  color: #c59e10; 
+  margin-left: 50px;
+}
+
+/* Office info and form */
+.office-info,
+.contact-form {
+  flex: 1 1 300px;
+  color: #000;  
+}
+
+.office-info h3 {
+  font-size: 20px;
+  padding-top: 30px;
+  color: #333333; /* Dark text */
+}
+.office-info a{
+    color: #333333;
+}
+.office-info a:hover{
+    color: #BFAE6E;
+}
+.office-info p {
+  font-size: 18px;
+  margin: 8px 0;
+  padding-top: 10px;
+  color: #555555; /* Softer dark gray */
+}
+
+.office-info i {
+  margin-right: 8px;
+  padding-top: 10px;
+  color: #000; /* Icon blue */
+}
+
+/* Social Icons */
+.icons {
+  font-size: 25px;
+}
+.icons i:hover {
+  color: #ff9800; /* Orange on hover */
+}
+.icons a i {
+  color: #222222; /* Default dark icons */
+}
+
+/* Contact form styles */
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form select {
+  padding: 10px;
+  font-size: 16px;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+
+/* Button */
+.contact-form button {
+  padding: 10px;
+  font-size: 18px;
+  width: 150px;
+  background-color: #007bff; /* Blue */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #ffffff; /* White text */
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #0056b3; /* Darker blue */
+  color: #ffd700; /* Gold text */
+}
+
+/* Map Section */
+.map {
+  max-width: 100%;
+  margin: 30px auto;
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.map iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+}
+
+/* ========== Mobile Version ========== */
+@media (max-width: 768px) {
+  .contact {
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+
+  }
+
+  .contact-heading h2 {
+    font-size: 24px;
+    margin-left: 0;
+    float: left;
+  }
+
+  .office-info {
+    float: left;
+    text-align: justify;
+
+  }
+
+  .office-info h3 {
+    font-size: 18px;
+  }
+
+  .office-info p {
+    font-size: 16px;
+  }
+
+  .icons {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .contact-form {
+    text-align: center;
+  }
+
+  .contact-form input,
+  .contact-form select {
+    max-width: 100%; /* Full width */
+  }
+
+  .contact-form button {
+    width: 100%; /* Full width button */
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .map iframe {
+    height: 250px; /* Smaller map */
+  }
+}
+
+ 
+  </style>
+</head>
+
+<body>
+ 
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <a href="{% url 'home' %}"><img src="{% static 'Images/sk-logo-removebg-preview.png' %}" alt="SK GROUPS Logo" /></a>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <ul id="nav-list">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'aboutt_page' %}">About Us</a></li>
+      <li><a href="{% url 'contact_page' %}">Contact Us</a></li>
+      <li><a href="{% url 'dashbord' %}">My Dash Board</a></li>
+    </ul>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <div class="contact-heading">
+      <h2>Get In Touch</h2>
+    </div>
+    <div class="office-info">
+      <h3>Head Office</h3>
+      <p><i class="fa fa-map-marker"></i> H.No. 15-26-101, 4th Floor, Road No. 2, KPHB Colony, Near KPHB Metro Station, Hyd-72.</p>
+      <p><i class="fa fa-phone"></i><a href="tel:+919000774529"> +91 90007 74529</a></p>
+      <p><i class="fa fa-envelope"></i> <a href="mailto:example@mail.com">Email</a></p>
+      <div class="icons">
+        <a href="#"><i class="fa fa-instagram"></i></a>
+        <a href="#"><i class="fa fa-facebook-square"></i></a>
+        <a href="#"><i class="fa fa-youtube-play"></i></a>
+        <a href="#"><i class="fa fa-twitter-square"></i></a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <form id="whatsappForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <input type="tel" id="phone" placeholder="Your Phone Number" required>
+        <select id="service" required>
+          <option value="" disabled selected>Select Service</option>
+          <option>IT Services</option>
+          <option>Real Estate</option>
+          <option>Social Media</option>
+        </select>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Google Map -->
+  <div class="map">
+   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7610.6188185218525!2d78.39825227414379!3d17.492737399763715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91e871194767%3A0xf75fd3693ea5bb81!2sRR%20IT%20Trainings!5e0!3m2!1sen!2sin!4v1752039245982!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h6>Our Office</h6>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> H.No. 15-26-101, 4th Floor,
+            Road No. 2, KPHB Colony, Near KPHB Metro Station, Hyd-72.
+          </p>
+          <p><i class="fas fa-phone"></i><a href="tel:9618411291" class="phone">+91 9618411291</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:shivakumarkoshika0@gmail.com" class="phone">mail:shivakumarkoshika0@gmail.com</a></p>
+          <div class="footer-social">
+            <a href="https://x.com/SK_Group123"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61581033362518#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/skgroup_services/"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@SKGroup-n6c"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'aboutt_page' %}">About Us</a></li>
+            <li><a href="{%url 'contact_page'%}">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h6>SK GROUPS</h6>
+          <p>
+            Code the future with smart IT that transforms ideas into impact.
+            Build dreams on solid ground—from vibrant homes to visionary spaces.
+            Live with purpose, grow through challenges, and thrive with balance.
+            Where technology, property, and personal growth come together.
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>
+          <a href="https://skgroup.world/">© SK GROUPS</a>, All Rights Reserved.
+        </p>
+        <p>
+          Designed by
+          <a href="https://rrgobalitservices.com/"
+            >YGR GOBAL IT SERVICES Pvt. Ltd.</a
+          >
+        </p>
+      </div>
+    </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-list').classList.toggle('active');
+    }
+
+    document.getElementById('whatsappForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+
+      const message = `Hello, I'm interested in your services.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}`;
+      const encodedMessage = encodeURIComponent(message);
+
+      const whatsappNumber = "919000774529";
+      const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+      window.open(whatsappURL, '_blank');
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const navList = document.getElementById('nav-list');
+      const navLinks = navList.querySelectorAll('a');
+      navLinks.forEach(link => link.addEventListener('click', () => navList.classList.remove('active')));
+      window.addEventListener('scroll', () => navList.classList.remove('active'));
+    });
+  </script>
+</body>
+</html>

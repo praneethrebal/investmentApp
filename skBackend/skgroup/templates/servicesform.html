@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+ 
+    <style>
+      body {
+        background-color: #0b4e96;
+      }
+      .enquiry-form {
+        max-width: 500px;
+        margin: 95px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .enquiry-form h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #a58305;
+      }
+
+      .enquiry-form form {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .enquiry-form input,
+      .enquiry-form textarea,
+      .enquiry-form button {
+        margin: 8px 0;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid black;
+      }
+
+      .enquiry-form textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .enquiry-form button {
+        background: #ed443e;
+        color: #fff;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .enquiry-form button:hover {
+        background: #0056b3;
+      }
+
+      /* 📱 Mobile adjustments */
+      @media (max-width: 480px) {
+        .enquiry-form {
+          width: 90%;
+          padding: 15px;
+          border-radius: 5px;
+        }
+        .enquiry-form input,
+        .enquiry-form textarea,
+        .enquiry-form button {
+          font-size: 14px;
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="enquiry-form">
+      <h2>Enquiry Form</h2>
+
+      <form id="enquiryForm" method="POST">
+        {% csrf_token %}
+        <input type="text" id="name" name="name" placeholder="Name" required />
+        <input
+          type="tel"
+          id="mobile"
+          name="mobile"
+          placeholder="Mobile No"
+          required
+        />
+        <input
+          type="tel"
+          id="altMobile"
+          name="altMobile"
+          placeholder="Alt Mobile No"
+        />
+        <textarea
+          id="requirement"
+          name="requirement"
+          placeholder="Requirement"
+          required
+        ></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <script></script>
+  </body>
+</html>

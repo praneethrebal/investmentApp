@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Professional Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="shortcut icon"
+      href="{% static 'Images/sk-logo.jpg' %}"
+      type="image/x-icon"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0a2a66; /* solid dark blue */
+      }
+
+      .form-container {
+        background: linear-gradient(
+          135deg,
+          #ffffff,
+          #f5f7fa
+        ); /* white gradient */
+        padding: 30px 25px;
+        border-radius: 15px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        width: 90%;
+        max-width: 600px;
+        border: 2px solid #c5a76c; /* gold border */
+        color: #0a2a66; /* dark blue text */
+      }
+
+      .form-container h2 {
+        margin-bottom: 20px;
+        font-size: 30px;
+        color: #c5a76c; /* gold heading */
+        text-align: center;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        color: #0a2a66; /* dark blue labels */
+      }
+
+      input[type="text"],
+      input[type="tel"] {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 16px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        background: #ffffff;
+        color: #0a2a66; /* dark blue text */
+      }
+
+      input:focus {
+        border-color: #d32f2f; /* red highlight */
+        outline: none;
+        box-shadow: 0 0 6px rgba(211, 47, 47, 0.6);
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        background: #0a2a66; /* dark blue button */
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background: #d32f2f; /* red hover */
+        color: #fff;
+      }
+
+      /* Mobile-specific tweaks */
+      @media (max-width: 480px) {
+        .form-container {
+          padding: 20px 15px;
+        }
+
+        .form-container h2 {
+          font-size: 24px;
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+          font-size: 15px;
+        }
+
+        button {
+          font-size: 16px;
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Submit Details</h2>
+      <form
+        method="post"
+        action="{% url 'submit_form' %}"
+        onsubmit="return showAlert()"
+      >
+        {% csrf_token %}
+        <label for="name">Full Name <span class="required">*</span></label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          required
+        />
+
+        <label for="city">City <span class="required">*</span></label>
+        <input
+          type="text"
+          id="city"
+          name="city"
+          placeholder="Enter your city"
+          required
+        />
+
+        <label for="state">State <span class="required">*</span></label>
+        <input
+          type="text"
+          id="state"
+          name="state"
+          placeholder="Enter your state"
+          required
+        />
+
+        <label for="mobile">Mobile No <span class="required">*</span></label>
+        <input
+          type="tel"
+          id="mobile"
+          name="mobile"
+          placeholder="10-digit mobile number"
+          required
+          pattern="[0-9]{10}"
+          title="Enter 10 digit number"
+        />
+
+        <label for="whatsapp"
+          >WhatsApp No <span class="required">*</span></label
+        >
+        <input
+          type="tel"
+          id="whatsapp"
+          name="whatsapp"
+          placeholder="10-digit WhatsApp number"
+          required
+          pattern="[0-9]{10}"
+          title="Enter 10 digit number"
+        />
+
+        <label for="adhar">Aadhar No <span class="required">*</span></label>
+        <input
+          type="tel"
+          id="adhar"
+          name="adhar"
+          placeholder="12-digit Aadhar number"
+          required
+          pattern="[0-9]{12}"
+          title="Enter 12 digit Aadhar number"
+        />
+
+        <label for="bankAccount"
+          >Bank Account No <span class="required">*</span></label
+        >
+        <input
+          type="tel"
+          id="bankAccount"
+          name="bankAccount"
+          placeholder="Enter your bank account number"
+          required
+        />
+
+        <label for="pan">PAN No <span class="required">*</span></label>
+        <input
+          type="text"
+          id="pan"
+          name="pan"
+          placeholder="Enter your PAN number"
+          required
+          pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+          title="Enter valid PAN (e.g. ABCDE1234F)"
+        />
+
+        <label for="investment"
+          >Investment Amount (min ₹50,000)
+          <span class="required">*</span></label
+        >
+        <input
+          type="tel"
+          id="investment"
+          name="investment"
+          placeholder="Minimum ₹50,000"
+          required
+          pattern="[0-9]{5,}"
+          title="Enter at least 5 digit amount"
+        />
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+    <script>
+      function showAlert() {
+        alert("Form submitted successfully!");
+        return true; // allow form submission
+      }
+    </script>
+  </body>
+</html>

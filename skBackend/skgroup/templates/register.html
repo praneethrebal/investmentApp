@@ -1,0 +1,259 @@
+{% load static%}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Register Form</title>
+      <link rel="shortcut icon" href="{% static 'Images/sk-logo.jpg' %}" type="image/x-icon">
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #0d1b3d, #1a2d66);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px;
+      }
+
+      .register-wrapper {
+        width: 100%;
+        max-width: 700px;
+      }
+
+      .register-card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(8, 24, 44, 0.15);
+        padding: 36px 42px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+
+      .register-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .register-header img {
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .register-header h2 {
+        font-size: 28px;
+        color: #0f325f;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+
+      form.register-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .register-form label {
+        display: block;
+        font-size: 16px;
+        color: #1a2d66;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .register-form input {
+        width: 100%;
+        padding: 14px 12px;
+        font-size: 16px;
+        border: 1px solid #d4c28a;
+        border-radius: 8px;
+        transition: box-shadow 0.18s, border-color 0.18s, transform 0.12s;
+        background: #fff;
+      }
+
+      .register-form input:focus {
+        border-color: #e63946;
+        box-shadow: 0 0 8px rgba(230, 57, 70, 0.18);
+        outline: none;
+        transform: translateZ(0);
+      }
+
+      .register-btn {
+        margin-top: 6px;
+        padding: 14px;
+        width: 180px;
+        max-width: 100%;
+        border: none;
+        border-radius: 8px;
+        background: #e63946;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+        align-self: flex-start;
+      }
+
+      .register-btn:hover {
+        background: #b22234;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(230, 57, 70, 0.12);
+      }
+
+      .register-footer {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        align-items: center;
+        font-size: 15px;
+      }
+
+      .register-footer a {
+        color: #ff6f00;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s, text-decoration 0.2s;
+      }
+
+      .register-footer a:hover {
+        color: #ffd700;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 820px) {
+        .register-wrapper {
+          max-width: 640px;
+          padding: 0 16px;
+        }
+        .register-card {
+          padding: 28px;
+        }
+        .register-header img {
+          width: 80px;
+          height: 80px;
+        }
+        .register-header h2 {
+          font-size: 24px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 18px;
+          align-items: flex-start;
+        }
+        .register-wrapper {
+          max-width: 420px;
+        }
+        .register-card {
+          padding: 22px;
+        }
+        .register-header img {
+          width: 68px;
+          height: 68px;
+        }
+        .register-header h2 {
+          font-size: 20px;
+        }
+        .register-btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="register-wrapper">
+      <div class="register-card">
+        <div class="register-header">
+          <img
+            src="{% static 'images/sk-logo-removebg-preview.png' %}"
+            alt="SK logo"
+          />
+          <h2>Register Form</h2>
+        </div>
+        {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+          <p style="color: red; font-weight: bold">{{ message }}</p>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <form
+          class="register-form"
+          action="{% url 'register' %}"
+          method="post"
+          autocomplete="off"
+        >
+          {% csrf_token %}
+
+          <label for="fullname">Full Name :</label>
+          <input
+            id="fullname"
+            name="fullname"
+            type="text"
+            placeholder="Enter full name"
+            required
+          />
+
+          <label for="email">Email :</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Enter email"
+            required
+          />
+
+          <label for="phone">Phone Number :</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="Enter phone number"
+            pattern="[0-9]{10}"
+          />
+
+          <label for="password">Password :</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter password"
+            required
+          />
+
+          <label for="confirm">Confirm Password :</label>
+          <input
+            id="confirm"
+            name="confirm"
+            type="password"
+            placeholder="Confirm password"
+            required
+          />
+
+          <button class="register-btn" type="submit">Register</button>
+        </form>
+
+        <div class="register-footer">
+          <span>Already have an account?</span>
+          <a href="{% url 'login' %}">Login Here</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

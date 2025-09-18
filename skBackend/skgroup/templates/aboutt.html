@@ -1,0 +1,521 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+
+  <!-- Bootstrap CDN for grid -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="shortcut icon" href="{% static 'Images/sk-logo.jpg' %}" type="logo icon">
+ 
+
+  <style>
+     /* ====== Header ====== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      background: #183f84;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo img {
+      height: 100px;
+    }
+    #nav-list {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    #nav-list li {
+      margin-left: 25px;
+    }
+    #nav-list a {
+      text-decoration: none;
+      color: #bfae6e;
+      font-weight: 600;
+      transition: color 0.3s;
+      font-size: 18px;
+    }
+    #nav-list a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      padding-bottom: 20px;
+    }
+
+    /* ====== Responsive Nav ====== */
+    @media (max-width: 768px) {
+      #nav-list {
+        display: none;
+        flex-direction: column;
+        background: #1d503a;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 250px;
+        padding: 15px;
+      }
+      #nav-list li {
+        margin: 15px 0;
+      }
+      #nav-list a {
+        color: white;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      #nav-list.active {
+        display: flex;
+      }
+    }
+
+    /* Custom Container */
+    .custom-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #ffffff;
+      padding: 20px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .container h2 {
+      margin-top: 50px;
+    }
+
+    .custom-container.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .image-container,
+    .content {
+      flex: 1;
+      padding: 10px 20px;
+    }
+
+    .section-image {
+      width: 100%;
+      max-width: 450px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+    }
+
+    .content h1 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .para {
+      font-size: 1.1rem;
+      text-align: justify;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .custom-container {
+        flex-direction: column !important;
+        align-items: flex-start;
+        text-align: left;
+        padding: 15px;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+        /******************* Footer Main ***************/
+.footer {
+  background: #183F84; /* Dark Blue */
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Column Titles */
+.footer h6 {
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #BFAE6E; /* Gold */
+}
+
+/* Text */
+.footer p {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.phone{
+  color: #ffffff;         
+  text-decoration: none;
+  transition: 0.3s;        
+}
+
+.phone:hover {
+  color: #BFAE6E;          
+}
+.footer-links a i {
+  color: #BFAE6E;
+  margin-right: 8px;
+}
+
+.footer-links a:hover {
+  color: #BFAE6E;
+}
+
+/* Social Icons */
+.footer-social a {
+  display: inline-block;
+  margin-right: 12px;
+  font-size: 18px;
+  color: white;
+  transition: 0.3s;
+}
+
+.footer-social a:hover {
+  color: #BFAE6E;
+}
+
+.copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 40px;
+  padding: 30px;
+  text-align: center;       /* centers text inside */
+  font-size: 14px;
+  color: #fff;
+  background-color: #183F84;
+  padding-left: 40px;
+}
+
+.copyright a {
+  color: #BFAE6E;
+  text-decoration: none;
+  
+}
+
+.copyright a:hover {
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: left;    
+  }
+
+  .footer-social {
+    margin-top: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .copyright {
+    text-align: left;      /* left align only for mobile */
+  }
+}
+
+ 
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <a href="{% url 'home' %}"><img src="{% static 'Images/sk-logo-removebg-preview.png' %}" alt="SK GROUPS Logo" /></a>
+    </div>
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <ul id="nav-list">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'aboutt_page' %}">About Us</a></li>
+      <li><a href="{% url 'contact_page' %}">Contact Us</a></li>
+      <li><a href="{% url 'dashbord' %}">My Dash Board</a></li>
+
+    </ul>
+  </div>
+
+  <div class="container"><center><h2>About Us</h2></center></div>
+
+ <!-- Container 1 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <img src="{% static 'images/it.jpg' %}" alt="IT Image" class="section-image" />
+  </div>
+  <div class="content">
+    <h1>Information Technology (IT)</h1>
+    <p class="para">
+      In today’s fast-paced world, Information Technology (IT) is the backbone of every business, driving innovation and growth. From enhancing cybersecurity to revolutionizing cloud computing, IT enables businesses to streamline operations and deliver better services. As technology continues to evolve, it opens new doors for digital transformation, making processes faster and more efficient. By leveraging IT solutions, companies can improve security, boost productivity, and stay competitive. Embrace the future of IT and unlock the potential for success in the digital era!
+    </p>
+  </div>
+</div>
+
+<!-- Container 2 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <h1>Real Estate</h1>
+    <p class="para">
+      Real estate refers to property consisting of land and the buildings on it, as well as natural resources like crops, minerals, or water. It can be broadly divided into residential, commercial, and industrial real estate, each with its own purpose and market. Residential real estate includes homes, apartments, and condos, while commercial real estate involves office buildings, retail spaces, and hotels. Industrial real estate covers warehouses, factories, and distribution centers. The real estate market is driven by factors like location, demand, interest rates, and economic conditions, making it a significant component of the global economy.
+    </p>
+  </div>
+  <div class="content">
+    <img src="{% static 'images/realstate.jpg' %}" alt="Real Estate Image" class="section-image" />
+  </div>
+</div>
+
+<!-- Container 3 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <img src="{% static 'images/infrastructute.jpg' %}" alt="Social Media Image" class="section-image" />
+  </div>
+  <div class="content">
+    <h1>Infrastructure</h1>
+    <p class="para">
+      Infrastructure is the foundation of modern society, providing essential systems such as transportation, energy, water, communication, and housing that drive economic growth and improve quality of life. Well-planned infrastructure enhances connectivity, supports businesses, and fosters sustainable urban development, while also attracting investment and creating opportunities for future generations.
+    </p>
+  </div>
+</div>
+
+<!-- Container 4 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <h1>Agriculture and Products</h1>
+    <p class="para">
+      Agriculture is the cornerstone of human survival and economic development, providing food, raw materials, and essential products that sustain daily life. From grains, fruits, and vegetables to dairy, meat, cotton, and bio-based goods, agricultural products play a vital role in global trade and industry. Modern farming practices, technology, and sustainable methods are transforming agriculture into a more efficient and eco-friendly sector, ensuring food security while supporting livelihoods worldwide.
+    </p>
+  </div>
+  <div class="content">
+    <img src="{% static 'images/agriculute.jpg' %}" alt="Education Image" class="section-image" />
+  </div>
+</div>
+
+<!-- Container 5 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <img src="{% static 'images/imp exp.jpg' %}" alt="Healthcare Image" class="section-image" />
+  </div>
+  <div class="content">
+    <h1>Imports and Exports</h1>
+    <p class="para">
+      Imports and exports are the lifelines of global trade, connecting nations by exchanging goods, services, and resources across borders. While imports allow countries to access products, technologies, and raw materials not readily available domestically, exports enable them to showcase their strengths, boost economic growth, and earn valuable foreign exchange. Together, imports and exports foster international relationships, create jobs, and drive overall economic development.
+    </p>
+  </div>
+</div>
+
+<!-- Container 6 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <h1>Finance</h1>
+    <p class="para">
+      Finance is the backbone of every economy, encompassing the management of money, investments, banking, credit, and financial markets. It plays a vital role in channeling funds from savers to businesses and individuals, supporting growth, innovation, and development. Effective financial systems not only provide security and stability but also empower people and organizations to make informed decisions, achieve goals, and build a sustainable future.
+    </p>
+  </div>
+  <div class="content">
+    <img src="{% static 'images/finance.jpg' %}" alt="Agriculture Image" class="section-image" />
+  </div>
+</div>
+
+<!-- Container 7 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <img src="{% static 'images/jewlary.jpg' %}" alt="Finance Image" class="section-image" />
+  </div>
+  <div class="content">
+    <h1>Jewelleries</h1>
+    <p class="para">
+      Jewellery made of gold and diamonds has always been a timeless symbol of beauty, elegance, and wealth. Gold represents purity, tradition, and enduring value, while diamonds reflect brilliance, luxury, and sophistication. Together, they create masterpieces that are not only cherished as ornaments but also valued as long-term investments. Whether worn for special occasions, cultural celebrations, or daily elegance, gold and diamond jewellery continues to hold a special place in people’s lives across generations.
+    </p>
+  </div>
+</div>
+
+<!-- Container 8 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <h1>Dairy Products</h1>
+    <p class="para">
+      Dairy products are an essential part of a balanced diet, offering rich sources of calcium, protein, vitamins, and minerals that support healthy growth and development. From milk, butter, and cheese to yogurt, cream, and ghee, dairy items are consumed worldwide for their taste, nutrition, and versatility in everyday meals. As a vital sector of agriculture, dairy not only nourishes millions but also supports farmers, industries, and global trade with ever-growing demand.
+    </p>
+  </div>
+  <div class="content">
+    <img src="{% static 'images/dairy.jpg' %}" alt="Manufacturing Image" class="section-image" />
+  </div>
+</div>
+
+<!-- Container 9 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <img src="{% static 'images/food.jpg' %}" alt="Tourism Image" class="section-image" />
+  </div>
+  <div class="content">
+    <h1>Food Industry</h1>
+    <p class="para">
+      The food industry is one of the largest and most dynamic sectors globally, encompassing agriculture, processing, packaging, distribution, and retail to deliver safe, nutritious, and diverse food products to consumers. It plays a crucial role in sustaining economies, creating employment, and meeting the evolving demands of modern lifestyles through innovation, quality, and convenience. With growing awareness of health, sustainability, and technology, the food industry continues to adapt, offering products that balance taste, nutrition, and environmental responsibility.
+    </p>
+  </div>
+</div>
+
+<!-- Container 10 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <h1>Beverages</h1>
+    <p class="para">
+      Beverages are an integral part of daily life, offering refreshment, energy, and enjoyment in a wide variety of forms such as water, juices, tea, coffee, soft drinks, and health-focused drinks. They not only quench thirst but also reflect culture, tradition, and lifestyle across different regions of the world. With growing consumer demand for quality, taste, and wellness, the beverage industry continues to innovate, introducing products that balance flavor, nutrition, and sustainability.
+    </p>
+  </div>
+  <div class="content">
+    <img src="{% static 'images/bevrages.jpg' %}" alt="Transportation Image" class="section-image" />
+  </div>
+</div>
+
+<!-- Container 11 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <img src="{% static 'images/manufacture.jpg' %}" alt="Energy Image" class="section-image" />
+  </div>
+  <div class="content">
+    <h1>Manufacturing Sectors</h1>
+    <p class="para">
+      The manufacturing sector is the backbone of industrial growth, transforming raw materials into finished goods that drive economies and improve daily life. Spanning industries such as textiles, automobiles, electronics, machinery, and consumer products, manufacturing creates jobs, boosts exports, and fosters innovation. With the rise of advanced technologies, automation, and sustainable practices, modern manufacturing sectors are evolving rapidly, delivering high-quality products while shaping a more efficient and competitive global market.
+    </p>
+  </div>
+</div>
+
+<!-- Container 12 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <h1>Others Companies / Startups</h1>
+    <p class="para">
+      Startups and emerging companies play a vital role in today’s economy by bringing fresh ideas, innovative solutions, and dynamic business models that challenge traditional industries. These ventures drive growth, create employment, and introduce new technologies and services that cater to modern needs. With the right support, funding, and market opportunities, startups can quickly scale into successful companies, contributing to economic development and inspiring a culture of entrepreneurship worldwide.
+    </p>
+  </div>
+  <div class="content">
+    <img src="{% static 'images/startup.jpg' %}" alt="Hospitality Image" class="section-image" />
+  </div>
+</div>
+
+<!-- Container 13 -->
+<div class="container custom-container reverse">
+  <div class="image-container">
+    <img src="{% static 'images/entertain.jpg' %}" alt="Environment Image" class="section-image" />
+  </div>
+  <div class="content">
+    <h1>Entertainments</h1>
+    <p class="para">
+      Entertainment is a vibrant part of human life, offering joy, relaxation, and connection through various forms such as movies, music, sports, theatre, gaming, and digital media. It not only provides an escape from daily routines but also brings people together, reflecting culture, creativity, and innovation. With the rise of technology and global platforms, the entertainment industry continues to expand, delivering experiences that inspire, engage, and enrich audiences worldwide.
+    </p>
+  </div>
+</div>
+
+     <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h6>Our Office</h6>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> H.No. 15-26-101, 4th Floor,
+            Road No. 2, KPHB Colony, Near KPHB Metro Station, Hyd-72.
+          </p>
+          <p><i class="fas fa-phone"></i><a href="tel:9618411291" class="phone">+91 9618411291</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:shivakumarkoshika0@gmail.com" class="phone">mail:shivakumarkoshika0@gmail.com</a></p>
+          <div class="footer-social">
+            <a href="https://x.com/SK_Group123"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61581033362518#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/skgroup_services/"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@SKGroup-n6c"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'aboutt_page' %}">About Us</a></li>
+            <li><a href="{%url 'contact_page'%}">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h6>SK GROUPS</h6>
+          <p>
+            Code the future with smart IT that transforms ideas into impact.
+            Build dreams on solid ground—from vibrant homes to visionary spaces.
+            Live with purpose, grow through challenges, and thrive with balance.
+            Where technology, property, and personal growth come together.
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>
+          <a href="https://skgroup.world/">© SK GROUPS</a>, All Rights Reserved.
+        </p>
+        <p>
+          Designed by
+          <a href="https://rrgobalitservices.com/"
+            >YGR GOBAL IT SERVICES Pvt. Ltd.</a
+          >
+        </p>
+      </div>
+    </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('nav-list').classList.toggle('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const navList = document.getElementById('nav-list');
+      const navLinks = navList.querySelectorAll('a');
+
+      // Close menu on link click
+      navLinks.forEach(link => {
+        link.addEventListener('click', function () {
+          navList.classList.remove('active');
+        });
+      });
+
+      // Close menu on page scroll
+      window.addEventListener('scroll', function () {
+        navList.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

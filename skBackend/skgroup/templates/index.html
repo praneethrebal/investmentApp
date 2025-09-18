@@ -1,0 +1,589 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SK Group - Real Estate Solutions</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Owl Carousel CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+    />
+  <link rel="shortcut icon" href="{% static 'Images/sk-logo.jpg' %}" type="image/x-icon">
+
+    <style>
+      .invest-button {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        text-align: center;
+      }
+      .invest-button:hover {
+        background-color: #0056b3;
+      }
+      .section h1 a {
+        color: inherit;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <a href="{% url 'home' %}">
+          <img
+            src="{% static 'images/sk-logo-removebg-preview.png' %}"
+            alt="SK GROUP Logo"
+          />
+        </a>
+      </div>
+      <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+      <ul id="nav-list">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'aboutt_page' %}">About Us</a></li>
+        <li><a href="{%url 'contact_page'%}">Contact Us</a></li>
+        <li><a href="{% url 'dashbord' %}">My Dash Board</a></li>
+      </ul>
+    </div>
+
+    <!-- Carousel -->
+    <div class="carousel">
+      <div class="owl-carousel owl-theme">
+        <div class="item">
+          <div class="carousel-img">
+            <img
+              src="{% static 'images/slide--1.jpg' %}"
+              alt="Modern Residential and Commercial Properties"
+            />
+            <div class="img-text">Real Estate</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <img
+              src="{% static 'images/slide-2(it).jpg' %}"
+              alt="Information Technology"
+            />
+            <div class="img-text">Information Technology</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <div class="img-text">Agriculture And Products</div>
+            <img
+              src="{% static 'images/slide--3.jpg' %}"
+              alt="Agriculture and products"
+            />
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <div class="img-text">Imports and Exports</div>
+            <img
+              src="{% static 'images/slide--4.jpg' %}"
+              alt="Imports and exports"
+            />
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <div class="img-text">Finance</div>
+            <img src="{% static 'images/slide--5.jpg' %}" alt="Finance" />
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <div class="img-text">Jewelleries. [ Gold & diamonds]</div>
+            <img
+              src="{% static 'images/slide--6.webp' %}"
+              alt="Jewelleries. [ Gold & diamonds]"
+            />
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <div class="img-text">Infrastructure</div>
+            <img
+              src="{% static 'images/slide--7.jpg' %}"
+              alt="Infrastructure"
+            />
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <div class="img-text">Dairy Products</div>
+            <img
+              src="{% static 'images/slide--8.jpg' %}"
+              alt="Dairy products"
+            />
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <div class="img-text">Food Industry</div>
+            <img src="{% static 'images/slide--9.jpg' %}" alt="Food industry" />
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="carousel-img">
+            <div class="img-text">Beverages</div>
+            <img src="{% static 'images/slide--10.jpg' %}" alt="Beverages" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="main">
+      <div class="left">
+        <img
+          src="{% static 'images/about-sk group.jpg' %}"
+          alt="About SK Group"
+        />
+      </div>
+      <div class="right">
+        <div class="text">
+          <h1 style="font-size: 30px; color: #bfae6e">Welcome To SK Group</h1>
+          <p>
+            <strong> At SK Group,</strong> we are more than just an investment
+            company—we are your trusted partner in wealth creation. Our mission
+            is simple: to help people grow their money through smart, secure,
+            and transparent investments.
+          </p>
+          <p>
+            With a small starting amount, anyone can begin their journey with
+            us. We strategically invest in multiple industries, ensuring stable
+            growth and consistent profits. Every month, a share of these profits
+            is distributed to our investors, creating a reliable extra source of
+            income for individuals.
+          </p>
+
+          <h4>Our Vision</h4>
+          <ul>
+            <li>
+              To support the growth of diverse industries by channeling
+              investments into promising opportunities.
+            </li>
+            <li>
+              To empower every individual with the ability to build wealth and
+              enjoy financial freedom.
+            </li>
+            <li>
+              To make investing simple, transparent, and accessible to everyone.
+            </li>
+          </ul>
+
+          <p>
+            <b
+              >At SK Group, we believe in shared success—when we grow, you grow
+              with us.</b
+            >
+          </p>
+
+          <h4>Join Us Today</h4>
+          <p>
+            Take your first step toward smart wealth creation with SK Group.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Investment Section -->
+    <div class="container">
+      <h2>Where Do SK Group Invest?</h2>
+      <div class="grid">
+        <div class="card">Real Estate</div>
+        <div class="card">Infrastructure</div>
+        <div class="card">Information Technology</div>
+        <div class="card">Agriculture and Products</div>
+        <div class="card">Imports & Exports</div>
+        <div class="card">Finance</div>
+        <div class="card">Jewelleries. [ Gold & diamonds]</div>
+        <div class="card">Dairy Products</div>
+        <div class="card">Food Industry</div>
+        <div class="card">Entertainments</div>
+        <div class="card">Beverages</div>
+        <div class="card">Manufacturing Sectors</div>
+        <div class="card">Others Companies \Startups</div>
+      </div>
+    </div>
+    <!-- --------------------------- -->
+    <h2>SK Groups Services</h2>
+    <div class="container1">
+      <!-- Card 1 -->
+      <a href="{% url 'about' %}">
+        <div class="card1">
+          <img
+            src="{%static 'images/images/real estate.jpg'%}"
+            alt="real estate"
+          />
+          <div class="card1-body">
+            <h5 class="card1-title">Real Estate Mediating</h5>
+            <p class="card1-text">
+              Real estate mediating connects buyers and sellers, making property
+              transactions simple and fair.
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="{% url 'about' %}">
+        <div class="card1">
+          <img
+            src="{% static 'images/images/construction.jpg'%}"
+            alt="construction"
+          />
+          <div class="card1-body">
+            <h5 class="card1-title">Construction</h5>
+            <p class="card1-text">
+              Construction builds homes, offices, and infrastructure with
+              quality and precision.
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="{% url 'about' %}">
+        <div class="card1">
+          <img src="{%static 'images/images/finance.jpg'%}" alt="finance" />
+          <div class="card1-body">
+            <h5 class="card1-title">Financial Services</h5>
+            <p class="card1-text">
+              Financial services provide guidance and solutions for managing
+              money and investments.
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="{% url 'about' %}">
+        <div class="card1">
+          <img src="{%static 'images/images/it img.jpg'%}" alt="it" />
+          <div class="card1-body">
+            <h5 class="card1-title">IT Services</h5>
+            <p class="card1-text">
+              IT services deliver technology solutions that improve business
+              efficiency and connectivity.
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 5 -->
+      <a href="{% url 'about' %}">
+        <div class="card1">
+          <img src="{%static 'images/images/dm.jpg'%}" alt="dm" />
+          <div class="card1-body">
+            <h5 class="card1-title">Digital Marketing</h5>
+            <p class="card1-text">
+              Digital marketing promotes businesses online through social media,
+              SEO, and campaigns.
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 6 -->
+      <a href="{% url 'about' %}">
+        <div class="card1">
+          <img
+            src="{%static 'images/images/invesment.jpg'%}"
+            alt="investment"
+          />
+          <div class="card1-body">
+            <h5 class="card1-title">Investments</h5>
+            <p class="card1-text">
+              Investments help grow wealth by putting money into assets for
+              future returns.
+            </p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <br />
+    <br />
+
+    <h2>SK Group Products</h2>
+
+    <div class="section">
+      <img src=" {%static 'images/images/week days.jpg'%} " alt="week days" />
+      <div class="section-content">
+        <h1><a href="https://propertysr.com/">Weekdays Properties</a></h1>
+        <p>
+          Weekdays Properties specializes in providing flexible rental and real
+          estate solutions tailored to the needs of working professionals.
+          Whether it’s short-term stays, shared accommodations, or conveniently
+          located apartments, we focus on making weekdays stress-free and
+          comfortable. Our properties are designed to save time, reduce travel
+          hassles, and offer modern amenities, ensuring a balance of work and
+          lifestyle. With trusted service and affordable options, Weekdays
+          Properties creates smart living solutions for today’s busy
+          professionals.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-content">
+        <h1><a href="https://rrgobalitservices.com/">SK IT Solutions</a></h1>
+        <p>
+          SK IT Solutions delivers a wide range of technology services designed
+          to help businesses adapt and thrive in the digital era. Our expertise
+          covers software development, web and mobile applications, cloud
+          integration, and IT infrastructure management. We provide customized
+          solutions that streamline operations, improve efficiency, and drive
+          growth. With a team of skilled professionals, we focus on innovation,
+          reliability, and customer satisfaction. At SK IT Solutions, we believe
+          in building strong partnerships with clients by offering end-to-end
+          support—from consulting and planning to deployment and
+          maintenance—ensuring sustainable success in an ever-changing
+          technological landscape.
+        </p>
+      </div>
+      <img src="{%static 'images/images/sk it.png'%}" alt="sk it" />
+    </div>
+
+    <div class="section">
+      <img src="{%static 'images/images/sk dm.png'%}" alt="sk dm" />
+      <div class="section-content">
+        <h1>SK Digital Marketing</h1>
+        <p>
+          SK Digital Marketing empowers businesses to build a strong online
+          presence and reach their target audience effectively. Our services
+          include search engine optimization (SEO), social media marketing,
+          content creation, pay-per-click advertising, and email campaigns. We
+          design tailored strategies that enhance brand visibility, generate
+          quality leads, and increase sales. With a focus on data-driven
+          insights, creativity, and innovation, SK Digital Marketing ensures
+          measurable results that help businesses grow in today’s competitive
+          digital landscape. Our team works closely with clients to understand
+          their goals and deliver impactful solutions that build trust,
+          engagement, and long-term success.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-content">
+        <h1><a href="http://cathwo.com/"> Catchow Connecting World</h1></a>
+        <p>
+          Catchow Connecting World is a platform dedicated to bridging
+          businesses, communities, and individuals through innovative networking
+          solutions. We provide tools and services that facilitate
+          collaboration, partnerships, and global connectivity. Our mission is
+          to create meaningful connections, foster knowledge sharing, and
+          support growth across industries. By leveraging technology, strategic
+          insights, and a global network, Catchow Connecting World enables
+          seamless communication, efficient collaboration, and opportunities for
+          innovation, ensuring businesses and communities thrive together.
+        </p>
+      </div>
+      <img
+        style="border-radius: 100px"
+        src="{%static 'images/images/Catchwo.jpg'%}"
+        alt="Catchwo"
+      />
+    </div>
+
+    <div class="eligible">
+      <div class="text1">
+        <h3>Who Can Invest In SK Group?</h3>
+      </div>
+      <div class="para">
+        <p>
+          At SK Group, investment opportunities are open for everyone who wants
+          to grow their wealth and be part of a trusted, forward-looking
+          business.
+        </p>
+        <p>
+          We believe wealth creation should not be limited to a few—it should be
+          accessible to all.
+        </p>
+        <ul>
+          <li>
+            Anyone can invest – whether you are a working professional,
+            entrepreneur, homemaker, or retiree.
+          </li>
+          <li>
+            Simple and transparent process – no complicated paperwork, no hidden
+            terms.
+          </li>
+          <li>
+            Start small, grow big – with a minimum investment of just ₹50,000,
+            you can begin your journey towards consistent returns and financial
+            growth.
+          </li>
+          <li>
+            Safe & reliable platform – we value every investor equally, no
+            matter the size of your investment.
+          </li>
+        </ul>
+        <p>
+          At SK Group, your money doesn’t just stay idle—it works for you. Join
+          us today and make your first step towards smart, secure, and rewarding
+          investments.
+        </p>
+        <p>🚀 <strong>Be an Investor. Be a Partner in Growth.</strong></p>
+      </div>
+    </div>
+
+    <!-- How Your Investment Works -->
+
+    <div class="eligible1">
+      <div class="text2">
+        <h3>How Your Investment Works</h3>
+      </div>
+      <div class="para1">
+        <p>
+          At SK Group, we keep the process simple, transparent, and profitable.
+          Here’s how your money grows with us:
+        </p>
+
+        <ul class="steps">
+          <li>
+            <!-- <span class="icon">💰</span> -->
+            <strong>Step 1: You Invest</strong><br />
+            Start with a minimum of ₹50,000. Anyone can invest—no restrictions,
+            no borders.
+          </li>
+          <li>
+            <!-- <span class="icon">📊</span> -->
+            <strong>Step 2: We Diversify</strong><br />
+            Your funds are invested across multiple industries and businesses,
+            reducing risks and increasing opportunities for high returns.
+          </li>
+          <li>
+            <!-- <span class="icon">🧠</span> -->
+            <strong>Step 3: Expert Management</strong><br />
+            A team of industry experts, researchers, and financial advisors
+            monitor, analyze, and manage investments for maximum growth.
+          </li>
+          <li>
+            <!-- <span class="icon">🚀</span> -->
+            <strong>Step 4: We Generate Profits</strong><br />
+            Our goal is to grow every investment 1× to 5×, ensuring steady and
+            secure growth without losses.
+          </li>
+          <li>
+            <!-- <span class="icon">💸</span> -->
+            <strong>Step 5: You Earn Every Month</strong><br />
+            Every month, 50% of profits are shared with our investors—directly,
+            transparently, and on time.
+          </li>
+        </ul>
+
+        <p class="highlight">
+          ✅ Simple. Transparent. Profitable. At SK Group, your money doesn’t
+          just grow—it multiplies.
+          <strong>Be an Investor. Be a Partner in Growth.</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- --------------- -->
+
+    <!-- Want to Invest -->
+    <a href="{% url 'a' %}">
+      <button class="invest-button">Want To Invest</button>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <h6>Our Office</h6>
+          <p>
+            <i class="fas fa-map-marker-alt"></i> H.No. 15-26-101, 4th Floor,
+            Road No. 2, KPHB Colony, Near KPHB Metro Station, Hyd-72.
+          </p>
+          <p><i class="fas fa-phone"></i><a href="tel:9618411291" class="phone">+91 9618411291</a></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:shivakumarkoshika0@gmail.com" class="phone">mail:shivakumarkoshika0@gmail.com</a></p>
+          <div class="footer-social">
+            <a href="https://x.com/SK_Group123"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61581033362518#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/skgroup_services/"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@SKGroup-n6c"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h6>Quick Links</h6>
+          <ul class="footer-links">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'aboutt_page' %}">About Us</a></li>
+          <li><a href="{%url 'contact_page'%}">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h6>SK GROUPS</h6>
+          <p>
+            Code the future with smart IT that transforms ideas into impact.
+            Build dreams on solid ground—from vibrant homes to visionary spaces.
+            Live with purpose, grow through challenges, and thrive with balance.
+            Where technology, property, and personal growth come together.
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>
+          <a href="https://skgroup.world/">© SK GROUPS</a>, All Rights Reserved.
+        </p>
+        <p>
+          Designed by
+          <a href="https://rrgobalitservices.com/"
+            >YGR GOBAL IT SERVICES Pvt. Ltd.</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script>
+      $(".owl-carousel").owlCarousel({
+        loop: true,
+        margin: 10,
+        nav: true,
+        autoplay: true,
+        autoplayTimeout: 4000,
+        autoplayHoverPause: true,
+        items: 1,
+      });
+      function toggleMenu() {
+        document.getElementById("nav-list").classList.toggle("active");
+      }
+    </script>
+  </body>
+</html>

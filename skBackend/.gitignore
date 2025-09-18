@@ -1,0 +1,22 @@
+# Python
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.sqlite3
+
+# Django
+db.sqlite3
+/static/
+/media/
+
+# Environment
+.env
+venv/
+ENV/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp

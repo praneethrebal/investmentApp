@@ -1,0 +1,160 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+      <link rel="shortcut icon" href="{% static 'Images/sk-logo.jpg' %}" type="image/x-icon">
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        height: 100vh;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #0d1b3d, #1a2d66);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .login-container {
+        background: #fff;
+        width: 100%;
+        max-width: 480px;
+        padding: 40px 35px;
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .login-header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .login-header img {
+        width: 90px;
+        display: block;
+        margin: 0 auto 10px auto;
+      }
+      .login-header h2 {
+        font-size: 28px;
+        color: #1a2d66;
+        font-weight: bold;
+      }
+      .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        width: 100%;
+        text-align: left;
+      }
+      .login-form label {
+        font-weight: 600;
+        color: #1a2d66;
+        font-size: 16px;
+      }
+      .login-form input {
+        padding: 14px;
+        border: 1px solid #d4c28a;
+        border-radius: 6px;
+        font-size: 16px;
+        transition: 0.3s;
+      }
+      .login-form input:focus {
+        border-color: #e63946;
+        box-shadow: 0 0 6px rgba(230, 57, 70, 0.5);
+        outline: none;
+      }
+      .login-btn {
+        padding: 14px;
+        border: none;
+        border-radius: 6px;
+        background: #e63946;
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 10px;
+      }
+      .login-btn:hover {
+        background: #b22234;
+        transform: scale(1.03);
+      }
+      .form-links {
+        font-size: 16px;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+      .form-links a {
+        color: #ff6f00;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+      .form-links a:hover {
+        color: #ffd700;
+        text-decoration: underline;
+      }
+      @media (max-width: 500px) {
+        .login-container {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="login-container">
+      <div class="login-header">
+        <img
+          src="{% static 'images/sk-logo-removebg-preview.png' %}"
+          alt="logo"
+        />
+        <h2>Welcome to SK Groups</h2>
+      </div>
+      {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+        <p style="color: red; font-weight: bold">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <form class="login-form" method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+
+        <label for="username">Email:</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter Email"
+          required
+        />
+
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter password"
+          required
+        />
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+      <div class="form-links">
+        <p><a href="{%url 'forgot_password'%}">Forgot Password?</a></p>
+        <p>New? <a href="{% url 'register' %}">Register Here</a></p>
+      </div>
+    </section>
+  </body>
+</html>
